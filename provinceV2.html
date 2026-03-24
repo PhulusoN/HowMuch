@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>How Much Is A Taxi</title>
+  <link rel="icon" type="image/png" href="Iconn.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: #f5f2ee; color: #1a1a1a; }
+
+    /* ══ NAVBAR ══ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3rem;
+      height: 68px;
+      background: rgba(12,12,12,0.78);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      animation: slideDown 0.6s ease both;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-20px); opacity: 0; }
+      to   { transform: translateY(0);     opacity: 1; }
+    }
+
+    nav::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 10px; bottom: 10px;
+      width: 3px;
+      background: #ff4d00;
+      border-radius: 0 3px 3px 0;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+    }
+    .logo span { color: #ff4d00; }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.78);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.2s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -4px;
+      width: 0; height: 2px;
+      background: #ff4d00;
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+      background: #ff4d00;
+      border: none;
+      padding: 0.55rem 1.5rem;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .nav-cta:hover { background: #e04400; transform: translateY(-1px); }
+
+    /* ══ HERO ══ */
+    .hero-section {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url("taxi4.jpeg") center/cover no-repeat;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.65) 100%);
+    }
+
+    .hero-content {
+      position: absolute;
+      bottom: 14%;
+      left: 3rem;
+      z-index: 10;
+      animation: fadeUp 0.7s 0.4s ease both;
+      max-width: 580px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: #ff9966;
+      margin-bottom: 0.85rem;
+      display: block;
+    }
+
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      color: #fff;
+      line-height: 1.13;
+      font-weight: 700;
+    }
+
+    .hero-cta-row {
+      margin-top: 2rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-btn-primary {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+      background: #ff4d00;
+      border: none;
+      padding: 0.75rem 2rem;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .hero-btn-primary:hover { background: #e04400; transform: translateY(-2px); }
+
+    .hero-btn-secondary {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.5);
+      padding: 0.75rem 2rem;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: border-color 0.2s, background 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .hero-btn-secondary:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+    /* ══ PURPOSE ══ */
+    #purpose {
+      background: #1a1a1a;
+      padding: 7rem 3rem;
+    }
+
+    .purpose-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .section-tag-light {
+      display: inline-block;
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #ff4d00;
+      margin-bottom: 1.2rem;
+    }
+
+    .purpose-left h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: #fff;
+      line-height: 1.25;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .purpose-left p {
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: #aaa;
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+
+    .purpose-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .stat-item { border-top: 2px solid #ff4d00; padding-top: 1rem; }
+    .stat-number { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: #fff; }
+    .stat-label  { font-size: 0.72rem; color: #777; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.3rem; }
+
+    .purpose-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .purpose-card {
+      background: #252525;
+      padding: 1.8rem 1.5rem;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .purpose-card:hover { border-color: #ff4d00; transform: translateY(-4px); }
+    .purpose-card .icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+    .purpose-card h4 { font-size: 0.9rem; font-weight: 600; color: #fff; margin-bottom: 0.5rem; }
+    .purpose-card p  { font-size: 0.82rem; color: #888; line-height: 1.6; }
+
+    /* ══ VMV ══ */
+    #vision-mission {
+      background: #f5f2ee;
+      padding: 7rem 3rem;
+    }
+
+    .vmv-header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #ff4d00;
+      margin-bottom: 1rem;
+    }
+
+    .vmv-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      color: #1a1a1a;
+      line-height: 1.2;
+    }
+    .vmv-header h2 em { font-style: italic; color: #888; }
+
+    .vmv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .vmv-card {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .vmv-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+
+    .card-img {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: #e8e4df;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; }
+    .card-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%);
+      background-size: 200% 100%;
+      animation: shimmer 2.8s infinite linear;
+    }
+    .card-img.has-image::after { display: none; }
+    @keyframes shimmer { from{background-position:200% 0} to{background-position:-200% 0} }
+
+    .vmv-card .card-body {
+      padding: 2rem 1.8rem 2.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex: 1;
+    }
+    .card-number { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: #bbb; }
+    .card-title  { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: #1a1a1a; line-height: 1.2; }
+    .card-divider { width: 32px; height: 1px; background: #1a1a1a; margin: 0.25rem 0; }
+    .card-text   { font-size: 0.9rem; line-height: 1.75; color: #666; font-weight: 300; }
+
+    .values-list { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; margin-top: 0.25rem; }
+    .values-list li { display: flex; align-items: flex-start; gap: 0.65rem; font-size: 0.88rem; color: #555; }
+    .values-list li::before { content:''; width:5px; height:5px; border-radius:50%; background:#1a1a1a; flex-shrink:0; margin-top:6px; }
+
+    /* ══ ABOUT US ══ */
+    #about {
+      position: relative;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .about-bg {
+      position: absolute;
+      inset: 0;
+      background: url("About.jpg") center/cover no-repeat;
+      transform: scale(1.05);
+      transition: transform 8s ease;
+    }
+    #about:hover .about-bg { transform: scale(1); }
+
+    .about-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, rgba(8,8,8,0.9) 0%, rgba(8,8,8,0.65) 55%, rgba(8,8,8,0.28) 100%);
+    }
+
+    .about-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 7rem 3rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 5rem;
+      align-items: center;
+      width: 100%;
+    }
+
+    .about-left h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      color: #fff;
+      line-height: 1.2;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      margin-top: 0.5rem;
+    }
+    .about-left h2 em { font-style: italic; color: #ff9966; }
+
+    .about-left p {
+      font-size: 0.95rem;
+      line-height: 1.9;
+      color: rgba(255,255,255,0.72);
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+
+    .about-cta {
+      display: inline-block;
+      margin-top: 1.5rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff;
+      background: #ff4d00;
+      border: none;
+      padding: 0.75rem 2rem;
+      cursor: pointer;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .about-cta:hover { background: #e04400; transform: translateY(-2px); }
+
+    .about-right { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .about-fact {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-left: 3px solid #ff4d00;
+      padding: 1.3rem 1.5rem;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background 0.3s;
+    }
+    .about-fact:hover { background: rgba(255,255,255,0.11); }
+    .about-fact h4 { font-size: 0.82rem; font-weight: 600; color: #fff; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.4rem; }
+    .about-fact p  { font-size: 0.86rem; color: rgba(255,255,255,0.58); line-height: 1.6; }
+
+    /* ══ DISCLAIMER ══ */
+    #disclaimer {
+      background: #f5f2ee;
+      padding: 6rem 3rem;
+    }
+
+    .disclaimer-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .disclaimer-inner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+      color: #1a1a1a;
+      margin-bottom: 2.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .disclaimer-box {
+      background: #fff;
+      border-left: 4px solid #ff4d00;
+      padding: 2.5rem 3rem;
+      text-align: left;
+    }
+
+    .disclaimer-box p { font-size: 0.92rem; color: #555; line-height: 1.9; margin-bottom: 1rem; }
+    .disclaimer-box p:last-child { margin-bottom: 0; }
+    .disclaimer-box strong { color: #1a1a1a; }
+
+    /* ══ CONTACT ══ */
+    #contact {
+      background: #1a1a1a;
+      padding: 7rem 3rem;
+    }
+
+    .contact-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-left h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: #fff;
+      line-height: 1.25;
+      margin-bottom: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .contact-left p { font-size: 0.92rem; color: #aaa; line-height: 1.8; margin-bottom: 2rem; }
+
+    .contact-details { display: flex; flex-direction: column; gap: 1rem; }
+
+    .contact-item { display: flex; align-items: center; gap: 1rem; font-size: 0.9rem; color: #ccc; }
+    .ci-icon { width:40px; height:40px; background:#252525; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 13px 16px;
+      background: #252525;
+      border: 1px solid #333;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+      resize: none;
+    }
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder { color: #666; }
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: #ff4d00; }
+    .contact-form textarea { height: 130px; }
+
+    .contact-submit {
+      padding: 13px;
+      background: #ff4d00;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .contact-submit:hover { background: #e04400; }
+
+    /* ══ MODAL ══ */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-card {
+      background: white;
+      border-radius: 2px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      width: 100%;
+      max-width: 500px;
+      overflow: hidden;
+      animation: slideUp 0.3s ease;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    @keyframes slideUp { from{transform:translateY(30px);opacity:0} to{transform:translateY(0);opacity:1} }
+
+    .modal-close-bar { display:flex; justify-content:flex-end; padding:10px 14px 0; background:#5d5d86; }
+    .modal-close { background:none; border:none; font-size:22px; cursor:pointer; color:#FFD700; line-height:1; padding:2px 6px; border-radius:6px; transition:background 0.2s; }
+    .modal-close:hover { background:rgba(0,0,0,0.15); }
+
+    .mcard-header {
+      position: relative;
+      padding: 20px 24px 28px;
+      text-align: center;
+      background-image: url('taxi 3.jpeg');
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+    }
+    .mcard-header::before { content:''; position:absolute; inset:0; background:rgba(0,0,0,0.48); }
+    .mcard-header * { position: relative; z-index: 1; }
+    .mcard-header h1 { font-size:21px; font-weight:700; text-shadow:0 2px 4px rgba(0,0,0,0.5); }
+    .mcard-header p  { font-size:13px; color:#f0f0f0; margin-top:4px; }
+    .taxi-icon { font-size:38px; margin-bottom:8px; display:block; }
+
+    .mbody { padding: 28px 24px; }
+    .form-group { margin-bottom: 18px; }
+    .modal-card label { display:block; font-size:12px; font-weight:600; color:#555; margin-bottom:7px; text-transform:uppercase; letter-spacing:0.6px; }
+    .modal-card select {
+      width:100%; padding:13px 16px; border:2px solid #e0e0e0; border-radius:8px;
+      font-size:15px; color:#1a1a1a;
+      background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 16px center;
+      cursor:pointer; outline:none; font-family:'DM Sans',sans-serif; appearance:none; transition:border-color 0.2s;
+    }
+    .modal-card select:focus { border-color:#5d5d86; }
+
+    .swap-row { display:flex; align-items:center; justify-content:center; margin:-4px 0 8px; }
+    .swap-btn { background:#f5f2ee; border:2px solid #e0e0e0; border-radius:50%; width:38px; height:38px; cursor:pointer; font-size:18px; display:flex; align-items:center; justify-content:center; transition:background 0.2s,transform 0.3s; }
+    .swap-btn:hover { background:#FFD700; border-color:#FFD700; transform:rotate(180deg); }
+
+    .ptag-label { font-size:11px; color:#aaa; text-transform:uppercase; letter-spacing:0.6px; font-weight:600; margin-bottom:7px; }
+    .province-tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px; }
+    .province-tag { font-size:11px; background:#f5f5f5; border:1px solid #e0e0e0; border-radius:20px; padding:3px 10px; color:#666; cursor:pointer; transition:background 0.2s; }
+    .province-tag:hover { background:#FFD700; border-color:#FFD700; color:#1a1a1a; }
+
+    .est-btn { width:100%; padding:14px; background:#1a1a1a; color:#FFD700; border:none; border-radius:8px; font-size:15px; font-weight:700; cursor:pointer; letter-spacing:0.5px; transition:background 0.2s; font-family:'DM Sans',sans-serif; }
+    .est-btn:hover { background:#333; }
+
+    .result { display:none; margin-top:22px; border-radius:10px; overflow:hidden; border:2px solid #e0e0e0; }
+    .result.show { display:block; }
+    .result-header { background:#1a1a1a; color:#FFD700; padding:13px 18px; font-size:13px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; }
+    .result-body { padding:18px; }
+    .route-info { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+    .route-dot  { width:11px; height:11px; border-radius:50%; flex-shrink:0; }
+    .dot-green  { background:#22c55e; }
+    .dot-red    { background:#ef4444; }
+    .route-line { width:2px; height:22px; background:#ddd; margin-left:4px; }
+    .route-label { font-size:12px; color:#888; margin-bottom:2px; }
+    .route-value { font-size:14px; font-weight:600; color:#1a1a1a; }
+    .route-info-to { margin-top:10px; }
+    .fare-box { background:#f9f9f9; border-radius:8px; padding:15px 18px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; }
+    .fare-label  { font-size:12px; color:#666; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; }
+    .fare-amount { font-size:26px; font-weight:800; color:#1a1a1a; }
+    .fare-badge  { display:inline-block; font-size:11px; padding:3px 10px; border-radius:20px; font-weight:600; margin-top:4px; }
+    .badge-known    { background:#dcfce7; color:#16a34a; }
+    .badge-estimate { background:#fef9c3; color:#ca8a04; }
+    .fare-icon   { font-size:30px; }
+    .distance-info { font-size:12px; color:#888; margin-bottom:12px; }
+    .notice { background:#fffbeb; border-left:3px solid #FFD700; padding:10px 14px; border-radius:0 8px 8px 0; font-size:12px; color:#666; line-height:1.6; }
+    .error-msg { display:none; color:#ef4444; font-size:13px; margin-top:8px; padding:10px 14px; background:#fef2f2; border-radius:8px; }
+    .error-msg.show { display:block; }
+
+    /* ══ FOOTER ══ */
+    .site-footer { background-color:#111; color:#d1d1d1; padding:70px 0 30px; }
+    .footer-container { max-width:1200px; margin:0 auto; padding:0 3rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:3rem; }
+    .footer-col h4 { font-family:'Playfair Display',serif; font-size:1.3rem; color:#fff; margin-bottom:1.5rem; position:relative; padding-bottom:10px; }
+    .footer-col h4::after { content:''; position:absolute; bottom:0; left:0; width:36px; height:2px; background:#ff4d00; }
+    .footer-col p, .footer-col li { font-size:0.92rem; line-height:1.7; margin-bottom:0.7rem; color:#aaa; }
+    .footer-col ul { list-style:none; padding:0; }
+    .footer-col ul li a { color:#aaa; text-decoration:none; transition:all 0.25s; }
+    .footer-col ul li a:hover { color:#ff4d00; padding-left:5px; }
+    .footer-bottom { border-top:1px solid #282828; margin-top:4rem; padding-top:1.5rem; text-align:center; font-size:0.82rem; color:#555; }
+
+    /* ══ BURGER BUTTON ══ */
+    .burger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 4px;
+      transition: background 0.2s;
+      z-index: 210;
+      flex-shrink: 0;
+    }
+
+    .burger:hover { background: rgba(255,255,255,0.08); }
+
+    .burger span {
+      display: block;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: transform 0.35s cubic-bezier(0.23,1,0.32,1),
+                  opacity   0.25s ease,
+                  width     0.3s ease;
+      transform-origin: center;
+    }
+
+    .burger span:nth-child(1) { width: 22px; }
+    .burger span:nth-child(2) { width: 28px; }
+    .burger span:nth-child(3) { width: 18px; }
+
+    /* Animated X state */
+    .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); width: 26px; }
+    .burger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); width: 26px; }
+
+    /* ══ MOBILE DRAWER ══ */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: rgba(10,10,10,0.97);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,77,0,0.3);
+      z-index: 190;
+      transform: translateY(-8px);
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.23,1,0.32,1), opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .mobile-menu.open {
+      display: block;
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .mobile-menu ul {
+      list-style: none;
+      padding: 1rem 0;
+    }
+
+    .mobile-menu ul li {
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .mobile-menu ul li:last-child { border-bottom: none; }
+
+    .mobile-menu ul li a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 2rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      transition: color 0.2s, padding-left 0.2s, background 0.2s;
+    }
+
+    .mobile-menu ul li a:hover {
+      color: #fff;
+      padding-left: 2.4rem;
+      background: rgba(255,77,0,0.06);
+    }
+
+    .mobile-menu ul li a .m-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: #ff4d00;
+      flex-shrink: 0;
+      opacity: 0.6;
+      transition: opacity 0.2s;
+    }
+
+    .mobile-menu ul li a:hover .m-dot { opacity: 1; }
+
+    .mobile-menu .m-cta-wrap {
+      padding: 1.2rem 2rem 1.8rem;
+    }
+
+    .mobile-menu .m-cta {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      background: #ff4d00;
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .mobile-menu .m-cta:hover { background: #e04400; }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width: 900px) {
+      nav { padding: 0 1.5rem; }
+      .nav-links { display: none; }
+      .nav-cta   { display: none; }
+      .burger    { display: flex; }
+      .hero-content { left: 1.5rem; }
+      .purpose-inner, .about-content, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .vmv-grid { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; }
+      .purpose-right { grid-template-columns: 1fr 1fr; }
+      #purpose, #vision-mission, #about, #disclaimer, #contact { padding: 5rem 1.5rem; }
+      .footer-container { padding: 0 1.5rem; }
+      .disclaimer-box { padding: 1.8rem; }
+      .about-content { padding: 5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav>
+  <a href="#home" class="logo">How Much Is A<span>.</span>Taxi</a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#purpose">Purpose</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#disclaimer">Disclaimer</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('estimatorModal').classList.add('open')">Get Estimate</button>
+  <button class="burger" id="burgerBtn" aria-label="Toggle menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══ MOBILE DRAWER ══ -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#home"           onclick="closeMenu()"><span class="m-dot"></span>Home</a></li>
+    <li><a href="#purpose"        onclick="closeMenu()"><span class="m-dot"></span>Purpose</a></li>
+    <li><a href="#about"          onclick="closeMenu()"><span class="m-dot"></span>About Us</a></li>
+    <li><a href="#vision-mission" onclick="closeMenu()"><span class="m-dot"></span>Vision &amp; Mission</a></li>
+    <li><a href="#disclaimer"     onclick="closeMenu()"><span class="m-dot"></span>Disclaimer</a></li>
+    <li><a href="#contact"        onclick="closeMenu()"><span class="m-dot"></span>Contact</a></li>
+  </ul>
+  <div class="m-cta-wrap">
+    <button class="m-cta" onclick="closeMenu(); document.getElementById('estimatorModal').classList.add('open')">🔍 Get Fare Estimate</button>
+  </div>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero-section" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="eyebrow">Where are you headed?</span>
+    <h1>Transparent Fares,<br>Every Time —<br>no surprises.</h1>
+    <div class="hero-cta-row">
+      <button class="hero-btn-primary" onclick="document.getElementById('estimatorModal').classList.add('open')">Estimate My Fare</button>
+      <a href="#about" class="hero-btn-secondary">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PURPOSE ══ -->
+<section id="purpose">
+  <div class="purpose-inner">
+    <div class="purpose-left">
+      <span class="section-tag-light">Why We Exist</span>
+      <h2>Bringing Clarity to South Africa's Taxis</h2>
+      <p>Millions of South Africans rely on taxis every day — yet fare uncertainty remains a source of stress, conflict, and exploitation. We built this platform so every passenger knows what to expect before they board.</p>
+      <p>Whether you're travelling from Durban to Joburg or hopping between nearby towns, you deserve a fair and predictable price.</p>
+      <div class="purpose-stats">
+        <div class="stat-item">
+          <div class="stat-number">9</div>
+          <div class="stat-label">Provinces Covered</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">R0</div>
+          <div class="stat-label">Cost to Use</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Transparent</div>
+        </div>
+      </div>
+    </div>
+    <div class="purpose-right">
+      <div class="purpose-card"><div class="icon"></div><h4>Province Routes</h4><p>All 9 provinces connected with real-world fare data.</p></div>
+      <div class="purpose-card"><div class="icon"></div><h4>Smart Estimates</h4><p>Distance-based fallback when a route isn't in our database.</p></div>
+      <div class="purpose-card"><div class="icon"></div><h4>No Hidden Fees</h4><p>We show the full picture — no surprises, no upsells.</p></div>
+      <div class="purpose-card"><div class="icon"></div><h4>Always Available</h4><p>Works on any device, anywhere, anytime — free.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ VISION / MISSION / VALUES ══ -->
+<section id="vision-mission">
+  <div class="vmv-header">
+    <span class="section-tag">Who We Are</span>
+    <h2>Know the Price Before You Ride,<br><em>Plan It. Know It. Ride It.</em></h2>
+  </div>
+  <div class="vmv-grid">
+    <div class="vmv-card">
+      <div class="card-img">
+        <img src="taxi 2.jpeg" alt="Vision" onload="this.closest('.card-img').classList.add('has-image')"/>
+      </div>
+      <div class="card-body">
+        <span class="card-number">01</span>
+        <h3 class="card-title">Our Vision</h3>
+        <div class="card-divider"></div>
+        <p class="card-text">To become the most trusted transportation fare comparison platform in Africa — expanding to include rideshares, shuttles, and all transit options for complete price clarity.</p>
+      </div>
+    </div>
+    <div class="vmv-card">
+      <div class="card-img">
+        <img src="taxi 3.jpeg" alt="Mission" onload="this.closest('.card-img').classList.add('has-image')"/>
+      </div>
+      <div class="card-body">
+        <span class="card-number">02</span>
+        <h3 class="card-title">Our Mission</h3>
+        <div class="card-divider"></div>
+        <p class="card-text">To empower every traveller with instant, reliable fare estimates between any two provinces — making transportation planning effortless and transparent before you even board.</p>
+      </div>
+    </div>
+    <div class="vmv-card">
+      <div class="card-img">
+        <img src="taxi 5.jpeg" alt="Values" onload="this.closest('.card-img').classList.add('has-image')"/>
+      </div>
+      <div class="card-body">
+        <span class="card-number">03</span>
+        <h3 class="card-title">Our Values</h3>
+        <div class="card-divider"></div>
+        <ul class="values-list">
+          <li>Transparency — clear, upfront pricing, no hidden fees.</li>
+          <li>Accessibility — simple and intuitive for every user.</li>
+          <li>Accuracy — the most reliable fare estimates possible.</li>
+          <li>Efficiency — fast results so you can decide quickly.</li>
+          <li>Trust — honest information and consistent service.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT US ══ -->
+<section id="about">
+  <div class="about-bg"></div>
+  <div class="about-overlay"></div>
+  <div class="about-content">
+    <div class="about-left">
+      <span class="section-tag-light">About Us</span>
+      <h2>Built for the<br><em>Everyday Commuter</em></h2>
+      <p>How Much Is A Taxi was born out of frustration. Too many South Africans have been overcharged, argued with drivers, or arrived unprepared for what a journey would cost.</p>
+      <p>We are a proudly South African platform dedicated to one thing: making sure you always know the fare before you travel. We believe knowledge is power — and every passenger deserves it.</p>
+      <p>Our data is gathered from real routes, community feedback, and taxi association guidelines across all nine provinces.</p>
+      <a href="#contact" class="about-cta">Get In Touch</a>
+    </div>
+    <div class="about-right">
+      <div class="about-fact"><h4>🇿🇦 Proudly South African</h4><p>Built locally for local commuters — we understand the routes, the ranks, and the realities of SA taxi travel.</p></div>
+      <div class="about-fact"><h4> Data-Driven</h4><p>Our fares are based on real route data, taxi association guidelines, and community-verified pricing.</p></div>
+      <div class="about-fact"><h4> Community First</h4><p>We work with commuters, drivers, and associations to keep our data honest, fair, and up to date.</p></div>
+      <div class="about-fact"><h4> Always Improving</h4><p>New routes, new features, and better estimates — constantly growing our coverage across SA.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DISCLAIMER ══ -->
+<section id="disclaimer">
+  <div class="disclaimer-inner">
+    <span class="section-tag">Important Notice</span>
+    <h2>Disclaimer</h2>
+    <div class="disclaimer-box">
+      <p><strong>Fare estimates are for guidance only.</strong> The fares shown on this platform are approximations based on known route data, community contributions, and distance calculations. Actual fares charged by drivers may differ.</p>
+      <p>How Much Is A Taxi is not affiliated with any taxi association, operator, or government transport authority. We do not set, regulate, or enforce fares.</p>
+      <p><strong>Always confirm the fare with your driver before boarding.</strong> Prices can vary based on time of day, demand, fuel costs, and individual operators. We accept no liability for disputes arising from differences between our estimates and actual fares charged.</p>
+      <p>Information on this platform is updated periodically and may not reflect the most current pricing. Users are encouraged to verify fares directly with drivers or relevant taxi associations for the most accurate information.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <span class="section-tag-light">Reach Out</span>
+      <h2>Contact Us</h2>
+      <p>Have a question, want to report a fare, or suggest a new route? We'd love to hear from you.</p>
+      <div class="contact-details">
+        <div class="contact-item"><div class="ci-icon"></div><span>Johannesburg, South Africa</span></div>
+        <div class="contact-item"><div class="ci-icon"></div><span>+27 12 345 6789</span></div>
+        <div class="contact-item"><div class="ci-icon"></div><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="71020401011e030531191e061c041219180210051009185f121e1c">[email&#160;protected]</a></span></div>
+      </div>
+    </div>
+    <div>
+      <form class="contact-form" onsubmit="handleContact(event)">
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <input type="text" placeholder="Subject" />
+        <textarea placeholder="Your message..."></textarea>
+        <button type="submit" class="contact-submit">Send Message</button>
+        <div id="contactSuccess" style="display:none;color:#22c55e;font-size:13px;padding:10px;background:#1a3a1a;border-radius:6px;">
+          ✅ Message sent! We'll get back to you shortly.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MODAL ══ -->
+<div class="modal-overlay" id="estimatorModal" onclick="closeModalOnBg(event)">
+  <div class="modal-card">
+    <div class="modal-close-bar">
+      <button class="modal-close" onclick="document.getElementById('estimatorModal').classList.remove('open')">&times;</button>
+    </div>
+    <div class="mcard-header">
+      <span class="taxi-icon"></span>
+      <h1>Province-to-Province Fare</h1>
+      <p>Select your departure and arrival province</p>
+    </div>
+    <div class="mbody">
+      <div class="form-group">
+        <label>🟢 Departing From</label>
+        <select id="originSelect">
+          <option value="">— Select Province —</option>
+          <option value="gauteng">Gauteng</option>
+          <option value="kwazulu-natal">KwaZulu-Natal</option>
+          <option value="western-cape">Western Cape</option>
+          <option value="eastern-cape">Eastern Cape</option>
+          <option value="limpopo">Limpopo</option>
+          <option value="mpumalanga">Mpumalanga</option>
+          <option value="north-west">North West</option>
+          <option value="free-state">Free State</option>
+          <option value="northern-cape">Northern Cape</option>
+        </select>
+      </div>
+      <div class="swap-row">
+        <button class="swap-btn" onclick="swapProvinces()" title="Swap">⇅</button>
+      </div>
+      <div class="form-group">
+        <label>🔴 Travelling To</label>
+        <select id="destinationSelect">
+          <option value="">— Select Province —</option>
+          <option value="gauteng">Gauteng</option>
+          <option value="kwazulu-natal">KwaZulu-Natal</option>
+          <option value="western-cape">Western Cape</option>
+          <option value="eastern-cape">Eastern Cape</option>
+          <option value="limpopo">Limpopo</option>
+          <option value="mpumalanga">Mpumalanga</option>
+          <option value="north-west">North West</option>
+          <option value="free-state">Free State</option>
+          <option value="northern-cape">Northern Cape</option>
+        </select>
+      </div>
+      <div class="ptag-label">Popular Routes</div>
+      <div class="province-tags">
+        <span class="province-tag" onclick="setRoute('kwazulu-natal','gauteng')">Durban → Gauteng</span>
+        <span class="province-tag" onclick="setRoute('western-cape','gauteng')">Cape Town → Gauteng</span>
+        <span class="province-tag" onclick="setRoute('limpopo','gauteng')">Limpopo → Gauteng</span>
+        <span class="province-tag" onclick="setRoute('gauteng','mpumalanga')">Gauteng → Mpumalanga</span>
+        <span class="province-tag" onclick="setRoute('eastern-cape','gauteng')">E. Cape → Gauteng</span>
+      </div>
+      <div class="error-msg" id="errorMsg"></div>
+      <button class="est-btn" onclick="estimateFare()"> Estimate Fare</button>
+      <div class="result" id="resultBox">
+        <div class="result-header">Trip Summary</div>
+        <div class="result-body">
+          <div class="route-info">
+            <div>
+              <div class="route-dot dot-green"></div>
+              <div class="route-line"></div>
+              <div class="route-dot dot-red"></div>
+            </div>
+            <div>
+              <div><div class="route-label">From Province</div><div class="route-value" id="resultFrom">—</div></div>
+              <div class="route-info-to"><div class="route-label">To Province</div><div class="route-value" id="resultTo">—</div></div>
+            </div>
+          </div>
+          <div class="fare-box">
+            <div>
+              <div class="fare-label">Estimated Fare</div>
+              <div class="fare-amount" id="resultFare">—</div>
+              <div><span class="fare-badge" id="fareBadge">—</span></div>
+            </div>
+            <div class="fare-icon">🎫</div>
+          </div>
+          <div class="distance-info" id="distanceInfo"></div>
+          <div class="notice" id="noticeText"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h4>How Much Is A Taxi</h4>
+      <p>Your trusted partner for transparent transportation fares across South Africa's nine provinces.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#purpose">Purpose</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#vision-mission">Vision &amp; Mission</a></li>
+        <li><a href="#disclaimer">Disclaimer</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <p> Johannesburg, South Africa</p>
+      <p> +27 12 345 6789</p>
+      <p> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="63101613130c1117230b0c140e16000b0a100217021b0a4d000c0e">[email&#160;protected]</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 How Much Is A Taxi. All rights reserved.</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // ── Burger menu ──
+  function toggleMenu() {
+    const btn  = document.getElementById('burgerBtn');
+    const menu = document.getElementById('mobileMenu');
+    const isOpen = menu.classList.contains('open');
+    if (isOpen) {
+      closeMenu();
+    } else {
+      btn.classList.add('open');
+      menu.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function closeMenu() {
+    document.getElementById('burgerBtn').classList.remove('open');
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Close drawer when clicking outside
+  document.addEventListener('click', function(e) {
+    const menu = document.getElementById('mobileMenu');
+    const btn  = document.getElementById('burgerBtn');
+    if (menu.classList.contains('open') && !menu.contains(e.target) && !btn.contains(e.target)) {
+      closeMenu();
+    }
+  });
+
+  function closeModalOnBg(e) {
+    if (e.target === document.getElementById('estimatorModal'))
+      document.getElementById('estimatorModal').classList.remove('open');
+  }
+
+  function swapProvinces() {
+    const o = document.getElementById('originSelect');
+    const d = document.getElementById('destinationSelect');
+    [o.value, d.value] = [d.value, o.value];
+  }
+
+  function setRoute(from, to) {
+    document.getElementById('originSelect').value = from;
+    document.getElementById('destinationSelect').value = to;
+    document.getElementById('resultBox').classList.remove('show');
+    document.getElementById('errorMsg').classList.remove('show');
+  }
+
+  const PROVINCE_NAMES = {
+    "gauteng":"Gauteng","kwazulu-natal":"KwaZulu-Natal","western-cape":"Western Cape",
+    "eastern-cape":"Eastern Cape","limpopo":"Limpopo","mpumalanga":"Mpumalanga",
+    "north-west":"North West","free-state":"Free State","northern-cape":"Northern Cape"
+  };
+
+  const PROVINCE_COORDS = {
+    "gauteng":       {lat:-26.2708,lon:28.1123},
+    "kwazulu-natal": {lat:-28.5305,lon:30.8958},
+    "western-cape":  {lat:-33.2278,lon:21.8569},
+    "eastern-cape":  {lat:-32.2968,lon:26.4194},
+    "limpopo":       {lat:-23.4013,lon:29.4179},
+    "mpumalanga":    {lat:-25.5653,lon:30.5279},
+    "north-west":    {lat:-26.6638,lon:25.4713},
+    "free-state":    {lat:-28.4541,lon:26.7968},
+    "northern-cape": {lat:-29.0467,lon:21.8569}
+  };
+
+  const PROVINCE_FARES = {
+    "kwazulu-natal|gauteng":400,"western-cape|gauteng":450,"eastern-cape|gauteng":380,
+    "limpopo|gauteng":200,"mpumalanga|gauteng":180,"north-west|gauteng":160,
+    "free-state|gauteng":220,"northern-cape|gauteng":350,
+    "western-cape|eastern-cape":300,"western-cape|kwazulu-natal":600,
+    "kwazulu-natal|eastern-cape":280,"limpopo|mpumalanga":150,
+    "free-state|kwazulu-natal":280,"free-state|eastern-cape":260,
+    "north-west|free-state":200,"northern-cape|western-cape":280,
+    "northern-cape|free-state":220,"limpopo|north-west":220
+  };
+
+  function haversine(c1,c2){
+    const R=6371,r=d=>d*Math.PI/180;
+    const dLat=r(c2.lat-c1.lat),dLon=r(c2.lon-c1.lon);
+    const a=Math.sin(dLat/2)**2+Math.cos(r(c1.lat))*Math.cos(r(c2.lat))*Math.sin(dLon/2)**2;
+    return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+  }
+
+  function getFare(o,d){
+    const k=`${o}|${d}`,rv=`${d}|${o}`;
+    if(PROVINCE_FARES[k]!==undefined) return{fare:PROVINCE_FARES[k],isKnown:true};
+    if(PROVINCE_FARES[rv]!==undefined) return{fare:PROVINCE_FARES[rv],isKnown:true};
+    const c1=PROVINCE_COORDS[o],c2=PROVINCE_COORDS[d];
+    const dist=haversine(c1,c2);
+    return{fare:Math.round(50+dist*1.2),isKnown:false,distance:dist};
+  }
+
+  function showError(msg){
+    const el=document.getElementById('errorMsg');
+    el.textContent='⚠️ '+msg; el.classList.add('show');
+    document.getElementById('resultBox').classList.remove('show');
+  }
+
+  function estimateFare(){
+    document.getElementById('errorMsg').classList.remove('show');
+    const o=document.getElementById('originSelect').value;
+    const d=document.getElementById('destinationSelect').value;
+    if(!o) return showError('Please select your departure province.');
+    if(!d) return showError('Please select your destination province.');
+    if(o===d) return showError('Departure and destination cannot be the same province!');
+    const{fare,isKnown,distance}=getFare(o,d);
+    document.getElementById('resultFrom').textContent=PROVINCE_NAMES[o];
+    document.getElementById('resultTo').textContent=PROVINCE_NAMES[d];
+    if(isKnown){
+      document.getElementById('resultFare').textContent=`R${fare}`;
+      document.getElementById('fareBadge').textContent='✅ Standard Rate';
+      document.getElementById('fareBadge').className='fare-badge badge-known';
+      document.getElementById('distanceInfo').textContent='';
+      document.getElementById('noticeText').innerHTML=`Standard fare from <strong>${PROVINCE_NAMES[o]}</strong> to <strong>${PROVINCE_NAMES[d]}</strong> is typically <strong>R${fare}</strong>. Prices may vary by operator. Always confirm before boarding.`;
+    } else {
+      const lo=Math.round(fare*0.85),hi=Math.round(fare*1.15);
+      document.getElementById('resultFare').textContent=`R${lo} – R${hi}`;
+      document.getElementById('fareBadge').textContent='⚠️ Estimated';
+      document.getElementById('fareBadge').className='fare-badge badge-estimate';
+      document.getElementById('distanceInfo').textContent=distance?`📏 Approx. distance: ${Math.round(distance)} km`:'';
+      document.getElementById('noticeText').innerHTML=`Route not in our database. Fare estimated by distance. <strong>Always agree on a price before boarding.</strong>`;
+    }
+    document.getElementById('resultBox').classList.add('show');
+  }
+
+  function handleContact(e){
+    e.preventDefault();
+    document.getElementById('contactSuccess').style.display='block';
+    e.target.reset();
+    setTimeout(()=>{ document.getElementById('contactSuccess').style.display='none'; },4000);
+  }
+</script>
+
+</body>
+</html>

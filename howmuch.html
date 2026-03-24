@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SA Taxi Fare Estimator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 480px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: #FFD700;
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .card-header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .card-header p {
+      font-size: 13px;
+      color: #444;
+      margin-top: 4px;
+    }
+
+    .taxi-icon {
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+
+    .card-body {
+      padding: 28px 24px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 15px;
+      color: #1a1a1a;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: #FFD700;
+    }
+
+    .suggestions {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #999;
+    }
+
+    .suggestions span {
+      display: inline-block;
+      background: #f5f5f5;
+      border-radius: 20px;
+      padding: 3px 10px;
+      margin: 2px 3px 2px 0;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .suggestions span:hover {
+      background: #FFD700;
+      color: #1a1a1a;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: #1a1a1a;
+      color: #FFD700;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      letter-spacing: 0.5px;
+      transition: background 0.2s;
+    }
+
+    .btn:hover { background: #333; }
+
+    /* ── RESULT BOX ── */
+    .result {
+      display: none;
+      margin-top: 24px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #e0e0e0;
+    }
+
+    .result.show { display: block; }
+
+    .result-header {
+      background: #1a1a1a;
+      color: #FFD700;
+      padding: 14px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .result-body { padding: 18px; }
+
+    .route-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .route-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-green  { background: #22c55e; }
+    .dot-red    { background: #ef4444; }
+
+    .route-line {
+      width: 2px;
+      height: 24px;
+      background: #ddd;
+      margin-left: 5px;
+    }
+
+    .route-label {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 2px;
+    }
+
+    .route-value {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .route-section {
+      margin-top: 12px;
+    }
+
+    .fare-box {
+      background: #f9f9f9;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .fare-label {
+      font-size: 13px;
+      color: #666;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .fare-amount {
+      font-size: 26px;
+      font-weight: 800;
+      color: #1a1a1a;
+    }
+
+    .fare-badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .badge-known    { background: #dcfce7; color: #16a34a; }
+    .badge-estimate { background: #fef9c3; color: #ca8a04; }
+
+    .distance-info {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 14px;
+    }
+
+    .notice {
+      background: #fffbeb;
+      border-left: 3px solid #FFD700;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 12.5px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .error-msg {
+      display: none;
+      color: #ef4444;
+      font-size: 13px;
+      margin-top: 8px;
+      padding: 10px 14px;
+      background: #fef2f2;
+      border-radius: 8px;
+    }
+
+    .error-msg.show { display: block; }
+
+    .emoji-icon {
+      font-size: 32px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="card-header">
+    <div class="taxi-icon">🚕</div>
+    <h1>SA Taxi Fare Estimator</h1>
+    <p>Enter your pickup and drop-off to get an estimated fare</p>
+  </div>
+
+  <div class="card-body">
+
+    <!-- PICKUP INPUT -->
+    <div class="form-group">
+      <label>📍 Pickup Location</label>
+      <input type="text" id="originInput" placeholder="e.g. Bosman Taxi Rank Pretoria" />
+      <div class="suggestions">
+        Try:
+        <span onclick="fillInput('originInput', 'Bosman Taxi Rank Pretoria')">Bosman Taxi Rank</span>
+        <span onclick="fillInput('originInput', 'Sandton')">Sandton</span>
+        <span onclick="fillInput('originInput', 'Soweto')">Soweto</span>
+        <span onclick="fillInput('originInput', 'Midrand')">Midrand</span>
+      </div>
+    </div>
+
+    <!-- DESTINATION INPUT -->
+    <div class="form-group">
+      <label>🏁 Destination</label>
+      <input type="text" id="destinationInput" placeholder="e.g. Gauteng MTN Taxi Rank" />
+      <div class="suggestions">
+        Try:
+        <span onclick="fillInput('destinationInput', 'Gauteng MTN Taxi Rank')">MTN Taxi Rank</span>
+        <span onclick="fillInput('destinationInput', 'OR Tambo Airport')">OR Tambo</span>
+        <span onclick="fillInput('destinationInput', 'Johannesburg CBD')">Joburg CBD</span>
+        <span onclick="fillInput('destinationInput', 'Centurion')">Centurion</span>
+      </div>
+    </div>
+
+    <!-- ERROR -->
+    <div class="error-msg" id="errorMsg"></div>
+
+    <!-- BUTTON -->
+    <button class="btn" onclick="estimateFare()">🔍 Estimate Fare</button>
+
+    <!-- RESULT -->
+    <div class="result" id="resultBox">
+      <div class="result-header">Trip Summary</div>
+      <div class="result-body">
+
+        <div class="route-info">
+          <div>
+            <div class="route-dot dot-green"></div>
+            <div class="route-line"></div>
+            <div class="route-dot dot-red"></div>
+          </div>
+          <div>
+            <div>
+              <div class="route-label">From</div>
+              <div class="route-value" id="resultFrom">—</div>
+            </div>
+            <div class="route-section">
+              <div class="route-label">To</div>
+              <div class="route-value" id="resultTo">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fare-box">
+          <div>
+            <div class="fare-label">Estimated Fare</div>
+            <div class="fare-amount" id="resultFare">—</div>
+            <div><span class="fare-badge" id="fareBadge">—</span></div>
+          </div>
+          <div class="emoji-icon">💰</div>
+        </div>
+
+        <div class="distance-info" id="distanceInfo"></div>
+
+        <div class="notice" id="noticeText"></div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ─── DATA ───────────────────────────────────────────────
+  const FARE_TABLE = {
+    "bosman taxi rank pretoria|gauteng mtn taxi rank": 100,
+    "pretoria station|johannesburg park station": 35,
+    "soweto|park station johannesburg": 25,
+    "sandton|or tambo airport": 50,
+    "midrand|johannesburg cbd": 40,
+    "tshwane|centurion": 20,
+  };
+
+  const LOCATION_COORDS = {
+    "bosman taxi rank pretoria":  { lat: -25.7545, lon: 28.1878 },
+    "gauteng mtn taxi rank":      { lat: -26.2041, lon: 28.0473 },
+    "pretoria station":           { lat: -25.7545, lon: 28.1878 },
+    "johannesburg park station":  { lat: -26.2041, lon: 28.0473 },
+    "soweto":                     { lat: -26.2678, lon: 27.8585 },
+    "park station johannesburg":  { lat: -26.2041, lon: 28.0473 },
+    "sandton":                    { lat: -26.1076, lon: 28.0567 },
+    "or tambo airport":           { lat: -26.1367, lon: 28.2411 },
+    "midrand":                    { lat: -25.9971, lon: 28.1284 },
+    "johannesburg cbd":           { lat: -26.2041, lon: 28.0473 },
+    "tshwane":                    { lat: -25.7479, lon: 28.2293 },
+    "centurion":                  { lat: -25.8553, lon: 28.1878 },
+  };
+
+  // ─── HELPERS ────────────────────────────────────────────
+  function clean(text) { return text.toLowerCase().trim(); }
+
+  function toTitleCase(text) {
+    return text.replace(/\b\w/g, c => c.toUpperCase());
+  }
+
+  function haversine(c1, c2) {
+    const R = 6371;
+    const toRad = d => d * Math.PI / 180;
+    const dLat = toRad(c2.lat - c1.lat);
+    const dLon = toRad(c2.lon - c1.lon);
+    const a = Math.sin(dLat/2)**2 + Math.cos(toRad(c1.lat)) * Math.cos(toRad(c2.lat)) * Math.sin(dLon/2)**2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function calcFareByDistance(km) { return 10 + km * 8; }
+
+  function findFare(origin, destination) {
+    const key     = `${origin}|${destination}`;
+    const reverse = `${destination}|${origin}`;
+
+    if (FARE_TABLE[key]     !== undefined) return { fare: FARE_TABLE[key],     isKnown: true,  distance: null };
+    if (FARE_TABLE[reverse] !== undefined) return { fare: FARE_TABLE[reverse], isKnown: true,  distance: null };
+
+    const c1 = LOCATION_COORDS[origin];
+    const c2 = LOCATION_COORDS[destination];
+    if (c1 && c2) {
+      const dist = haversine(c1, c2);
+      return { fare: calcFareByDistance(dist), isKnown: false, distance: dist };
+    }
+
+    return { fare: 80, isKnown: false, distance: null };
+  }
+
+  // ─── UI ACTIONS ─────────────────────────────────────────
+  function fillInput(id, value) {
+    document.getElementById(id).value = value;
+  }
+
+  function showError(msg) {
+    const el = document.getElementById('errorMsg');
+    el.textContent = '⚠️ ' + msg;
+    el.classList.add('show');
+    document.getElementById('resultBox').classList.remove('show');
+  }
+
+  function clearError() {
+    document.getElementById('errorMsg').classList.remove('show');
+  }
+
+  function estimateFare() {
+    clearError();
+
+    const originRaw = document.getElementById('originInput').value;
+    const destRaw   = document.getElementById('destinationInput').value;
+
+    if (!originRaw.trim()) return showError('Please enter your pickup location.');
+    if (!destRaw.trim())   return showError('Please enter your destination.');
+
+    const origin      = clean(originRaw);
+    const destination = clean(destRaw);
+
+    if (origin === destination) return showError('Pickup and destination cannot be the same!');
+
+    const { fare, isKnown, distance } = findFare(origin, destination);
+
+    // Populate result
+    document.getElementById('resultFrom').textContent = toTitleCase(originRaw.trim());
+    document.getElementById('resultTo').textContent   = toTitleCase(destRaw.trim());
+
+    if (isKnown) {
+      document.getElementById('resultFare').textContent  = `R${fare.toFixed(2)}`;
+      document.getElementById('fareBadge').textContent   = '✅ Known Route';
+      document.getElementById('fareBadge').className     = 'fare-badge badge-known';
+      document.getElementById('distanceInfo').textContent = '';
+      document.getElementById('noticeText').innerHTML    =
+        `This is a known route. Fare is typically <strong>R${fare.toFixed(0)}</strong>, but the driver may charge slightly more or less. Always confirm before boarding.`;
+    } else {
+      const lower = Math.round(fare * 0.85);
+      const upper = Math.round(fare * 1.15);
+      document.getElementById('resultFare').textContent  = `R${lower} – R${upper}`;
+      document.getElementById('fareBadge').textContent   = '⚠️ Estimated';
+      document.getElementById('fareBadge').className     = 'fare-badge badge-estimate';
+      document.getElementById('distanceInfo').textContent =
+        distance ? `📏 Estimated distance: ${distance.toFixed(1)} km` : '';
+      document.getElementById('noticeText').innerHTML    =
+        `Route not in our database. Fare estimated by distance. <strong>Always agree on the price with your driver before boarding.</strong>`;
+    }
+
+    document.getElementById('resultBox').classList.add('show');
+  }
+
+  // Allow pressing Enter to submit
+  document.addEventListener('keydown', e => { if (e.key === 'Enter') estimateFare(); });
+</script>
+</body>
+</html>

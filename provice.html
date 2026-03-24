@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Navbar + Vision Mission Values</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f5f2ee;
+      color: #1a1a1a;
+    }
+
+    .hero-section {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: url("taxi4.jpeg") center/cover no-repeat;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.35) 0%,
+        rgba(0,0,0,0.1) 50%,
+        rgba(0,0,0,0.55) 100%
+      );
+    }
+
+    nav {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3rem;
+      height: 70px;
+      animation: slideDown 0.6s ease both;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-20px); opacity: 0; }
+      to   { transform: translateY(0);     opacity: 1; }
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+    }
+
+    .logo span { opacity: 0.55; }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgb(255, 255, 255);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.2s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -4px;
+      width: 0; height: 1px;
+      background: #fff;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+      background: transparent;
+      border: 1px solid rgb(255, 255, 255);
+      padding: 0.5rem 1.4rem;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: rgb(255, 77, 0);
+      border-color: #fff;
+    }
+
+    .hero-content {
+      position: absolute;
+      bottom: 14%;
+      left: 3rem;
+      z-index: 10;
+      animation: fadeUp 0.7s 0.3s ease both;
+      max-width: 560px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgb(255, 255, 255);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      color: #fff;
+      line-height: 1.15;
+      font-weight: 700;
+    }
+
+    .vmv-section {
+      background: #f5f2ee;
+      padding: 7rem 3rem;
+    }
+
+    .vmv-header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #ff0000;
+      margin-bottom: 1rem;
+    }
+
+    .vmv-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      color: #1a1a1a;
+      line-height: 1.2;
+    }
+
+    .vmv-header h2 em {
+      font-style: italic;
+      color: #888;
+    }
+
+    .vmv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .vmv-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      background: #fff;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .vmv-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    }
+
+    .card-img {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #e8e4df;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .card-img img[onload] {
+      display: block;
+    }
+
+    .card-img .img-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .card-img .img-placeholder svg {
+      width: 40px;
+      height: 40px;
+      stroke: #bbb;
+    }
+
+    .card-img .img-placeholder span {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #bbb;
+    }
+
+    .card-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        110deg,
+        transparent 30%,
+        rgba(255,255,255,0.4) 50%,
+        transparent 70%
+      );
+      background-size: 200% 100%;
+      animation: shimmer 2.8s infinite linear;
+    }
+
+    .card-img.has-image::after { display: none; }
+
+    @keyframes shimmer {
+      from { background-position: 200% 0; }
+      to   { background-position: -200% 0; }
+    }
+
+    .card-body {
+      padding: 2rem 1.8rem 2.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex: 1;
+    }
+
+    .card-number {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #bbb;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      line-height: 1.2;
+    }
+
+    .card-divider {
+      width: 32px;
+      height: 1px;
+      background: #1a1a1a;
+      margin: 0.25rem 0;
+    }
+
+    .card-text {
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: #666;
+      font-weight: 300;
+    }
+
+    .vmv-card.values .card-body {
+      gap: 0.5rem;
+    }
+
+    .values-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.25rem;
+    }
+
+    .values-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+      color: #555;
+      font-weight: 400;
+    }
+
+    .values-list li::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #1a1a1a;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 900px) {
+      .vmv-grid { grid-template-columns: 1fr; max-width: 480px; }
+      nav { padding: 0 1.5rem; }
+      .hero-content { left: 1.5rem; }
+      .vmv-section { padding: 5rem 1.5rem; }
+    }
+
+    /* ══════════════════════════════════════
+       MODAL OVERLAY
+    ══════════════════════════════════════ */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .modal-card {
+      background: white;
+      border-radius: 1px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      width: 100%;
+      max-width: 500px;
+      overflow: hidden;
+      animation: slideUp 0.3s ease;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+
+    .modal-close-bar {
+      display: flex;
+      justify-content: flex-end;
+      padding: 10px 14px 0;
+      background: #5d5d86;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: #FFD700;
+      line-height: 1;
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .modal-close:hover { background: rgba(0,0,0,0.1); }
+
+    .modal-card .card-header {
+      position: relative;
+      padding: 16px 24px 28px;
+      text-align: center;
+      background-image: url('taxi 3.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #fff;
+      z-index: 1;
+    }
+
+    .modal-card .card-header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: -1;
+    }
+
+    .modal-card .card-header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+    .modal-card .card-header p {
+      font-size: 13px;
+      color: #f0f0f0;
+      margin-top: 4px;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+    .modal-card .taxi-icon {
+      font-size: 40px;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+    }
+
+    /* ── Province selector styles ── */
+    .modal-card .card-body {
+      padding: 28px 24px;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .modal-card .form-group { margin-bottom: 20px; }
+
+    .modal-card label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .modal-card select {
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 15px;
+      color: #1a1a1a;
+      background: #fff;
+      cursor: pointer;
+      outline: none;
+      font-family: 'DM Sans', sans-serif;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      transition: border-color 0.2s;
+    }
+
+    .modal-card select:focus { border-color: #5d5d86; }
+
+    /* Route swap button */
+    .swap-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: -6px 0 10px;
+    }
+
+    .swap-btn {
+      background: #f5f2ee;
+      border: 2px solid #e0e0e0;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.3s;
+    }
+
+    .swap-btn:hover {
+      background: #FFD700;
+      border-color: #FFD700;
+      transform: rotate(180deg);
+    }
+
+    /* Route visual connector */
+    .route-connector {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #f9f9f9;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: #666;
+    }
+
+    .connector-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .connector-line {
+      flex: 1;
+      height: 1px;
+      background: repeating-linear-gradient(90deg, #ccc 0, #ccc 4px, transparent 4px, transparent 8px);
+    }
+
+    .modal-card .est-btn {
+      width: 100%;
+      padding: 14px;
+      background: #1a1a1a;
+      color: #FFD700;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      letter-spacing: 0.5px;
+      transition: background 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .modal-card .est-btn:hover { background: #333; }
+
+    .modal-card .result {
+      display: none;
+      margin-top: 24px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #e0e0e0;
+    }
+
+    .modal-card .result.show { display: block; }
+
+    .modal-card .result-header {
+      background: #1a1a1a;
+      color: #FFD700;
+      padding: 14px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .modal-card .result-body { padding: 18px; }
+
+    .modal-card .route-info { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .modal-card .route-dot  { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+    .modal-card .dot-green  { background: #22c55e; }
+    .modal-card .dot-red    { background: #ef4444; }
+    .modal-card .route-line { width: 2px; height: 24px; background: #ddd; margin-left: 5px; }
+    .modal-card .route-label { font-size: 13px; color: #888; margin-bottom: 2px; }
+    .modal-card .route-value { font-size: 15px; font-weight: 600; color: #1a1a1a; }
+    .route-info-to { margin-top: 12px; }
+
+    .modal-card .fare-box {
+      background: #f9f9f9;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-card .fare-label  { font-size: 13px; color: #666; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    .modal-card .fare-amount { font-size: 28px; font-weight: 800; color: #1a1a1a; }
+    .modal-card .fare-badge  { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 600; margin-top: 4px; }
+    .modal-card .badge-known    { background: #dcfce7; color: #16a34a; }
+    .modal-card .badge-estimate { background: #fef9c3; color: #ca8a04; }
+
+    .modal-card .distance-info { font-size: 13px; color: #888; margin-bottom: 14px; }
+
+    .modal-card .fare-icon { font-size: 32px; }
+
+    .modal-card .notice {
+      background: #fffbeb;
+      border-left: 3px solid #FFD700;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 12.5px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .modal-card .error-msg {
+      display: none;
+      color: #ef4444;
+      font-size: 13px;
+      margin-top: 8px;
+      padding: 10px 14px;
+      background: #fef2f2;
+      border-radius: 8px;
+    }
+
+    .modal-card .error-msg.show { display: block; }
+
+    /* Province info tags */
+    .province-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .province-tag {
+      font-size: 11px;
+      background: #f5f2ee;
+      border: 1px solid #e0e0e0;
+      border-radius: 20px;
+      padding: 3px 10px;
+      color: #666;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .province-tag:hover { background: #FFD700; border-color: #FFD700; color: #1a1a1a; }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      background-color: #1a1a1a;
+      color: #d1d1d1;
+      padding: 70px 0 30px;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+    }
+
+    .footer-col h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: #ffffff;
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .footer-col h4::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 40px; height: 2px;
+      background: #ff0000;
+    }
+
+    .footer-col p, .footer-col li {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 0.8rem;
+      color: #aaaaaa;
+    }
+
+    .footer-col ul { list-style: none; padding: 0; }
+
+    .footer-col ul li a {
+      color: #aaaaaa;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .footer-col ul li a:hover { color: #FFD700; padding-left: 5px; }
+
+    .footer-bottom {
+      border-top: 1px solid #333;
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    @media (max-width: 768px) {
+      .footer-container { grid-template-columns: 1fr; padding: 0 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HERO ── -->
+  <section class="hero-section">
+    <div class="hero-bg">
+      <div class="hero-overlay"></div>
+    </div>
+
+    <nav>
+      <a href="#" class="logo">How Much Is A<span>.</span>Taxi</a>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Purpose</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Disclaimer</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+      <button class="nav-cta" onclick="document.getElementById('estimatorModal').classList.add('open')">Get Started</button>
+    </nav>
+
+    <div class="hero-content">
+      <span class="eyebrow"><bold>Where are you headed?</bold></span>
+      <h1>Transparent Fares,<br>Every Time<br>no surprises.</h1>
+    </div>
+  </section>
+
+  <!-- ── VISION / MISSION / VALUES ── -->
+  <section class="vmv-section">
+    <div class="vmv-header">
+      <span class="section-tag">Who We Are</span>
+      <h2>Know the Price Before You Ride, <br><em>Plan It. Know It. Ride It..</em></h2>
+    </div>
+
+    <div class="vmv-grid">
+
+      <div class="vmv-card">
+        <div class="card-img">
+          <img src="taxi 2.jpeg" alt="Vision" onload="this.closest('.card-img').classList.add('has-image')"/>
+          <div class="img-placeholder"><span></span></div>
+        </div>
+        <div class="card-body">
+          <span class="card-number">01</span>
+          <h3 class="card-title">Our Vision</h3>
+          <div class="card-divider"></div>
+          <p class="card-text">To become the world's most trusted transportation fare comparison platform—expanding beyond taxis to include rideshares, shuttles, and other transit options. We envision a future where anyone can quickly plan any trip with complete price clarity, making transportation more accessible and stress-free for millions of people worldwide.</p>
+        </div>
+      </div>
+
+      <div class="vmv-card">
+        <div class="card-img">
+          <img src="taxi 3.jpeg" alt="Mission" onload="this.closest('.card-img').classList.add('has-image')"/>
+          <div class="img-placeholder"><span></span></div>
+        </div>
+        <div class="card-body">
+          <span class="card-number">02</span>
+          <h3 class="card-title">Our Mission</h3>
+          <div class="card-divider"></div>
+          <p class="card-text">To empower travelers, commuters, and anyone needing transportation by providing instant, reliable taxi fare estimates between any two locations. We aim to make transportation planning effortless and transparent, helping people make informed decisions about their journey before they even step into a taxi.</p>
+        </div>
+      </div>
+
+      <div class="vmv-card values">
+        <div class="card-img">
+          <img src="taxi 5.jpeg" alt="Values" onload="this.closest('.card-img').classList.add('has-image')"/>
+          <div class="img-placeholder"><span></span></div>
+        </div>
+        <div class="card-body">
+          <span class="card-number">03</span>
+          <h3 class="card-title">Our Values</h3>
+          <div class="card-divider"></div>
+          <ul class="values-list">
+            <li>Transparency — clear, upfront pricing with no hidden fees.</li>
+            <li>Accessibility — simple and intuitive for all users.</li>
+            <li>Accuracy — the most reliable fare estimates possible.</li>
+            <li>Efficiency — fast results so you can decide quickly.</li>
+            <li>Trust — honest information and consistent service.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── PROVINCE-TO-PROVINCE FARE ESTIMATOR MODAL ── -->
+  <div class="modal-overlay" id="estimatorModal" onclick="closeModalOnBg(event)">
+    <div class="modal-card">
+
+      <div class="modal-close-bar">
+        <button class="modal-close" onclick="document.getElementById('estimatorModal').classList.remove('open')">&times;</button>
+      </div>
+
+      <div class="card-header">
+        <div class="taxi-icon"></div>
+        <h1>Province-to-Province Fare</h1>
+        <p>Select your departure and arrival province</p>
+      </div>
+
+      <div class="card-body">
+
+        <div class="form-group">
+          <label>🟢 Departing From</label>
+          <select id="originSelect">
+            <option value="">— Select Province —</option>
+            <option value="gauteng">Gauteng</option>
+            <option value="kwazulu-natal">KwaZulu-Natal</option>
+            <option value="western-cape">Western Cape</option>
+            <option value="eastern-cape">Eastern Cape</option>
+            <option value="limpopo">Limpopo</option>
+            <option value="mpumalanga">Mpumalanga</option>
+            <option value="north-west">North West</option>
+            <option value="free-state">Free State</option>
+            <option value="northern-cape">Northern Cape</option>
+          </select>
+        </div>
+
+        <div class="swap-row">
+          <button class="swap-btn" onclick="swapProvinces()" title="Swap provinces">⇅</button>
+        </div>
+
+        <div class="form-group">
+          <label>🔴 Travelling To</label>
+          <select id="destinationSelect">
+            <option value="">— Select Province —</option>
+            <option value="gauteng">Gauteng</option>
+            <option value="kwazulu-natal">KwaZulu-Natal</option>
+            <option value="western-cape">Western Cape</option>
+            <option value="eastern-cape">Eastern Cape</option>
+            <option value="limpopo">Limpopo</option>
+            <option value="mpumalanga">Mpumalanga</option>
+            <option value="north-west">North West</option>
+            <option value="free-state">Free State</option>
+            <option value="northern-cape">Northern Cape</option>
+          </select>
+        </div>
+
+        <!-- Popular routes quick-select -->
+        <div style="margin-bottom: 18px;">
+          <div style="font-size:11px;color:#aaa;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:8px;font-weight:600;">Popular Routes</div>
+          <div class="province-tags">
+            <span class="province-tag" onclick="setRoute('kwazulu-natal','gauteng')">Durban → Gauteng</span>
+            <span class="province-tag" onclick="setRoute('western-cape','gauteng')">Cape Town → Gauteng</span>
+            <span class="province-tag" onclick="setRoute('limpopo','gauteng')">Limpopo → Gauteng</span>
+            <span class="province-tag" onclick="setRoute('gauteng','mpumalanga')">Gauteng → Mpumalanga</span>
+            <span class="province-tag" onclick="setRoute('eastern-cape','gauteng')">E. Cape → Gauteng</span>
+          </div>
+        </div>
+
+        <div class="error-msg" id="errorMsg"></div>
+
+        <button class="est-btn" onclick="estimateFare()"> Estimate Fare</button>
+
+        <div class="result" id="resultBox">
+          <div class="result-header">Trip Summary</div>
+          <div class="result-body">
+            <div class="route-info">
+              <div>
+                <div class="route-dot dot-green"></div>
+                <div class="route-line"></div>
+                <div class="route-dot dot-red"></div>
+              </div>
+              <div>
+                <div>
+                  <div class="route-label">From Province</div>
+                  <div class="route-value" id="resultFrom">—</div>
+                </div>
+                <div class="route-info-to">
+                  <div class="route-label">To Province</div>
+                  <div class="route-value" id="resultTo">—</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fare-box">
+              <div>
+                <div class="fare-label">Estimated Fare</div>
+                <div class="fare-amount" id="resultFare">—</div>
+                <div><span class="fare-badge" id="fareBadge">—</span></div>
+              </div>
+              <div class="fare-icon">🎫</div>
+            </div>
+
+            <div class="distance-info" id="distanceInfo"></div>
+            <div class="notice" id="noticeText"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function closeModalOnBg(e) {
+      if (e.target === document.getElementById('estimatorModal'))
+        document.getElementById('estimatorModal').classList.remove('open');
+    }
+
+    function swapProvinces() {
+      const o = document.getElementById('originSelect');
+      const d = document.getElementById('destinationSelect');
+      const tmp = o.value;
+      o.value = d.value;
+      d.value = tmp;
+    }
+
+    function setRoute(from, to) {
+      document.getElementById('originSelect').value = from;
+      document.getElementById('destinationSelect').value = to;
+      document.getElementById('resultBox').classList.remove('show');
+      document.getElementById('errorMsg').classList.remove('show');
+    }
+
+    // ── Province display names ──
+    const PROVINCE_NAMES = {
+      "gauteng":       "Gauteng",
+      "kwazulu-natal": "KwaZulu-Natal",
+      "western-cape":  "Western Cape",
+      "eastern-cape":  "Eastern Cape",
+      "limpopo":       "Limpopo",
+      "mpumalanga":    "Mpumalanga",
+      "north-west":    "North West",
+      "free-state":    "Free State",
+      "northern-cape": "Northern Cape"
+    };
+
+    // ── Approximate province centre coords ──
+    const PROVINCE_COORDS = {
+      "gauteng":       { lat: -26.2708, lon: 28.1123 },
+      "kwazulu-natal": { lat: -28.5305, lon: 30.8958 },
+      "western-cape":  { lat: -33.2278, lon: 21.8569 },
+      "eastern-cape":  { lat: -32.2968, lon: 26.4194 },
+      "limpopo":       { lat: -23.4013, lon: 29.4179 },
+      "mpumalanga":    { lat: -25.5653, lon: 30.5279 },
+      "north-west":    { lat: -26.6638, lon: 25.4713 },
+      "free-state":    { lat: -28.4541, lon: 26.7968 },
+      "northern-cape": { lat: -29.0467, lon: 21.8569 }
+    };
+
+    // ── Known province-to-province fares (one-way, typical taxi/bus rate) ──
+    // Format: "province1|province2": fareInRands
+    const PROVINCE_FARES = {
+      "kwazulu-natal|gauteng":   400,
+      "western-cape|gauteng":    450,
+      "eastern-cape|gauteng":    380,
+      "limpopo|gauteng":         200,
+      "mpumalanga|gauteng":      180,
+      "north-west|gauteng":      160,
+      "free-state|gauteng":      220,
+      "northern-cape|gauteng":   350,
+      "western-cape|eastern-cape": 300,
+      "western-cape|kwazulu-natal": 600,
+      "kwazulu-natal|eastern-cape": 280,
+      "limpopo|mpumalanga":      150,
+      "free-state|kwazulu-natal": 280,
+      "free-state|eastern-cape": 260,
+      "north-west|free-state":   200,
+      "northern-cape|western-cape": 280,
+      "northern-cape|free-state": 220,
+      "limpopo|north-west":      220,
+    };
+
+    function haversine(c1, c2) {
+      const R = 6371, r = d => d * Math.PI / 180;
+      const dLat = r(c2.lat - c1.lat), dLon = r(c2.lon - c1.lon);
+      const a = Math.sin(dLat/2)**2 + Math.cos(r(c1.lat)) * Math.cos(r(c2.lat)) * Math.sin(dLon/2)**2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function getFare(origin, dest) {
+      const key = `${origin}|${dest}`;
+      const rev = `${dest}|${origin}`;
+      if (PROVINCE_FARES[key] !== undefined) return { fare: PROVINCE_FARES[key], isKnown: true };
+      if (PROVINCE_FARES[rev] !== undefined) return { fare: PROVINCE_FARES[rev], isKnown: true };
+      // Estimate from distance
+      const c1 = PROVINCE_COORDS[origin], c2 = PROVINCE_COORDS[dest];
+      const dist = haversine(c1, c2);
+      // Approx R1.20 per km for long-distance taxi
+      return { fare: Math.round(50 + dist * 1.2), isKnown: false, distance: dist };
+    }
+
+    function showError(msg) {
+      const el = document.getElementById('errorMsg');
+      el.textContent = '⚠️ ' + msg;
+      el.classList.add('show');
+      document.getElementById('resultBox').classList.remove('show');
+    }
+
+    function estimateFare() {
+      document.getElementById('errorMsg').classList.remove('show');
+      const origin = document.getElementById('originSelect').value;
+      const dest   = document.getElementById('destinationSelect').value;
+
+      if (!origin) return showError('Please select your departure province.');
+      if (!dest)   return showError('Please select your destination province.');
+      if (origin === dest) return showError('Departure and destination cannot be the same province!');
+
+      const { fare, isKnown, distance } = getFare(origin, dest);
+
+      document.getElementById('resultFrom').textContent = PROVINCE_NAMES[origin];
+      document.getElementById('resultTo').textContent   = PROVINCE_NAMES[dest];
+
+      if (isKnown) {
+        document.getElementById('resultFare').textContent = `R${fare}`;
+        document.getElementById('fareBadge').textContent  = '✅ Standard Rate';
+        document.getElementById('fareBadge').className    = 'fare-badge badge-known';
+        document.getElementById('distanceInfo').textContent = '';
+        document.getElementById('noticeText').innerHTML   =
+          `Standard long-distance taxi fare from <strong>${PROVINCE_NAMES[origin]}</strong> to <strong>${PROVINCE_NAMES[dest]}</strong> is typically <strong>R${fare}</strong>. Prices may vary by operator and season. Always confirm before boarding.`;
+      } else {
+        const lower = Math.round(fare * 0.85);
+        const upper = Math.round(fare * 1.15);
+        document.getElementById('resultFare').textContent = `R${lower} – R${upper}`;
+        document.getElementById('fareBadge').textContent  = '⚠️ Estimated';
+        document.getElementById('fareBadge').className    = 'fare-badge badge-estimate';
+        document.getElementById('distanceInfo').textContent =
+          distance ? `📏 Approx. distance: ${Math.round(distance)} km` : '';
+        document.getElementById('noticeText').innerHTML   =
+          `This route is not in our standard database. Fare is estimated by distance. <strong>Always agree on a price with your driver before boarding.</strong>`;
+      }
+
+      document.getElementById('resultBox').classList.add('show');
+    }
+  </script>
+
+  <!-- ── FOOTER ── -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>How Much Is A Taxi</h4>
+        <p>Your trusted partner for transparent transportation fares. We help you know the price before you ride, ensuring peace of mind for every journey.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Vision & Mission</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <p>📍 Johannesburg, South Africa</p>
+        <p>📞 +27 12 345 6789</p>
+        <p>✉️ support@howmuchisataxi.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 How Much Is A Taxi. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
